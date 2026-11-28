@@ -1,0 +1,76 @@
+.categories {
+  display: flex;
+  gap: 10px;
+}
+
+.categories span {
+  border: 1px solid #ccc;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.categories .active {
+  background-color: #1976d2;
+  color: white;
+}
+
+.category-msg,
+.order-msg {
+  font-weight: bold;
+}
+
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.card {
+  border: 1px solid #ccc;
+  padding: 10px;
+  width: 200px;
+  border-radius: 8px;
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.available-card {
+  border-color: green;
+}
+
+.unavailable-card {
+  border-color: gray;
+  background-color: #f2f2f2;
+}
+
+.discount-card {
+  border-width: 2px;
+  border-style: dashed;
+}
+
+.premium-card {
+  background-color: #fff8e1;
+  box-shadow: 0 0 8px gold;
+}
+
+.available {
+  color: green;
+}
+
+.out {
+  color: gray;
+}
+
+.offer {
+  color: red;
+  font-weight: bold;
+}
+
+.premium {
+  color: goldenrod;
+  font-weight: bold;
+}

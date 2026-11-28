@@ -1,0 +1,82 @@
+<h2>Categories</h2>
+
+<div class="categories">
+  <span [ngClass]="{ 'active': selectedCategory == 'All Products' }">All Products</span>
+  <span [ngClass]="{ 'active': selectedCategory == 'Electronics' }">Electronics</span>
+  <span [ngClass]="{ 'active': selectedCategory == 'Accessories' }">Accessories</span>
+</div>
+
+@if (selectedCategory == 'All Products') {
+  <p class="category-msg">You are viewing all our products.</p>
+} @else if (selectedCategory == 'Electronics') {
+  <p class="category-msg">You are viewing Electronics: laptops, phones, tablets and monitors.</p>
+} @else if (selectedCategory == 'Accessories') {
+  <p class="category-msg">You are viewing Accessories: headphones, watches, keyboards and mice.</p>
+} @else {
+  <p class="category-msg">Please select a category.</p>
+}
+
+<h2>Order Status</h2>
+
+@switch (orderStatus) {
+  @case ('Pending') {
+    <p class="order-msg">Your order is waiting for confirmation.</p>
+  }
+  @case ('Processing') {
+    <p class="order-msg">Your order is being prepared.</p>
+  }
+  @case ('Shipped') {
+    <p class="order-msg">Your order has been shipped.</p>
+  }
+  @case ('Delivered') {
+    <p class="order-msg">Your order has been delivered.</p>
+  }
+  @default {
+    <p class="order-msg">Unknown Order Status</p>
+  }
+}
+
+<h2>Products</h2>
+
+<div class="products">
+  @for (product of products; track product.id) {
+    <div class="card"
+      [ngClass]="{
+        'discount-card': product.discount > 0,
+        'available-card': product.isAvailable,
+        'unavailable-card': !product.isAvailable,
+        'premium-card': product.price > 500
+      }"
+      [ngStyle]="{ 'opacity': product.isAvailable ? 1 : 0.5 }">
+
+      <img [src]="product.image" [alt]="product.name" />
+      <h3>{{ product.name }}</h3>
+      <p>Category: {{ product.category }}</p>
+
+      <p [ngStyle]="{
+        'color': product.discount > 0 ? 'red' : 'black',
+        'font-size': product.price > 500 ? '22px' : '16px'
+      }">Price: {{ product.price }} JD</p>
+
+      @if (product.isAvailable) {
+        <p class="available">Available</p>
+      } @else {
+        <p class="out">Out of Stock</p>
+      }
+
+      @if (product.discount > 0) {
+        <p class="offer">Special Offer - {{ product.discount }}% off</p>
+      } @else {
+        <p>No Discount</p>
+      }
+
+      @if (product.price > 500) {
+        <p class="premium">Premium Product</p>
+      }
+
+      @if (product.isAvailable) {
+        <button (click)="buyNow(product.name)">Buy Now</button>
+      }
+    </div>
+  }
+</div>
