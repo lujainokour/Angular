@@ -1,0 +1,18 @@
+<h1>Welcome to ElectroShop</h1>
+
+<div class="banner">
+  <h2>ELECTROSHOP OVERVIEW</h2>
+  <p>{{ totalCount }} Total Products | {{ availableCount }} Available Products</p>
+</div>
+
+<h2>Featured Products</h2>
+
+<div class="featured-list">
+  @for (product of featuredProducts; track product.id) {
+    <div class="featured-card">
+      <h3>{{ product.name }}</h3>
+      <p>Price: ${{ product.price }}</p>
+      <a [routerLink]="['/products', product.id]">View Details</a>
+    </div>
+  }
+</div>

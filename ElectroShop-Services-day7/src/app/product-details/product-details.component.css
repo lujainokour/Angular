@@ -1,0 +1,30 @@
+.details {
+  border: 2px solid orange;
+  border-radius: 8px;
+  padding: 20px;
+  width: 350px;
+}
+
+.details img {
+  width: 100%;
+}
+
+.available {
+  color: green;
+}
+
+.not-available {
+  color: red;
+}
+
+.discount {
+  color: orange;
+  font-weight: bold;
+}
+
+a {
+  display: inline-block;
+  margin-top: 15px;
+  color: orange;
+  font-weight: bold;
+}

@@ -1,0 +1,29 @@
+<h1>Our Products</h1>
+
+<div class="product-list">
+  @for (product of products; track product.id) {
+    <div class="product-card">
+      <img [src]="product.image" [alt]="product.name">
+      <h3>{{ product.name }}</h3>
+      <p>{{ product.category }}</p>
+      <p class="price">${{ product.price }}</p>
+
+      @if (product.isAvailable) {
+        <p class="available">Available</p>
+      } @else {
+        <p class="not-available">Not Available</p>
+      }
+
+      @if (product.discount > 0) {
+        <p class="discount">Discount: {{ product.discount }}%</p>
+      }
+
+      <a [routerLink]="['/products', product.id]">View Details</a>
+      <button (click)="deleteProduct(product.id)">Delete</button>
+    </div>
+  }
+</div>
+
+@if (products.length === 0) {
+  <p>No products found.</p>
+}

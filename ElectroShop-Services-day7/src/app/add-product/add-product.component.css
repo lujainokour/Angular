@@ -1,0 +1,30 @@
+.product-form {
+  display: flex;
+  flex-direction: column;
+  width: 350px;
+  border: 2px solid orange;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.product-form label {
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.product-form input,
+.product-form textarea {
+  padding: 8px;
+  border: 1px solid orange;
+  border-radius: 5px;
+}
+
+.product-form button {
+  margin-top: 20px;
+  background-color: orange;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
