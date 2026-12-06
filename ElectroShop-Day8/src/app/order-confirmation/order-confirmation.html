@@ -1,0 +1,22 @@
+@if (orders.confirmation(); as order) {
+  <h1>Order confirmed!</h1>
+  <p role="status">Your demo order was submitted successfully.</p>
+  <p><strong>Order ID:</strong> {{ order.id }}</p>
+  <p><strong>Customer:</strong> {{ order.customer.name }}</p>
+  <p><strong>Email:</strong> {{ order.customer.email }}</p>
+  <p><strong>Phone:</strong> {{ order.customer.phone }}</p>
+  <p><strong>Delivery address:</strong> {{ order.customer.address }}</p>
+  <h2>Ordered products</h2>
+  <ul>
+    @for (item of order.items; track item.product.id) {
+      <li>{{ item.product.title }} × {{ item.quantity }} — {{ subtotal(item) | currency:'USD' }}</li>
+    }
+  </ul>
+  <p class="price">Total amount: {{ order.total | currency:'USD' }}</p>
+  <p class="notice">This is a simulated order. No payment or delivery will take place.</p>
+  <a class="button" routerLink="/">Continue shopping</a>
+} @else {
+  <h1>No order to display</h1>
+  <p>Place an order to see its confirmation here.</p>
+  <a routerLink="/">Browse electronics</a>
+}

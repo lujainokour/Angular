@@ -1,0 +1,43 @@
+<h1>Electronics Products</h1>
+
+<nav class="categories" aria-label="Product categories">
+  <button type="button" data-category=""
+    [class.active]="selectedCategory === ''"
+    [attr.aria-pressed]="selectedCategory === ''"
+    (click)="selectCategory('')">All Electronics</button>
+  @for (category of categories; track category.slug) {
+    <button type="button" [attr.data-category]="category.slug"
+      [class.active]="selectedCategory === category.slug"
+      [attr.aria-pressed]="selectedCategory === category.slug"
+      (click)="selectCategory(category.slug)">{{ category.name }}</button>
+  }
+</nav>
+
+@if (loading) {
+  <p role="status">Loading products...</p>
+} @else if (errorMessage) {
+  <p role="alert">{{ errorMessage }}</p>
+} @else {
+  <div class="products">
+    @for (product of products; track product.id) {
+      <article class="product-card">
+        <a [routerLink]="['/products', product.id]" [attr.aria-label]="'View details for ' + product.title"><img [src]="product.thumbnail" [alt]="product.title" width="200" loading="lazy"></a>
+        <h2><a class="product-title-link" [routerLink]="['/products', product.id]">{{ product.title }}</a></h2>
+        <p>Price: {{ cart.unitPrice(product) | currency:'USD' }}</p>
+        <p>Category: {{ product.category }}</p>
+        @if (product.brand) {
+          <p>Brand: {{ product.brand }}</p>
+        }
+        <p>Rating: {{ product.rating }}</p>
+        @if (product.discountPercentage > 0) {
+          <p>Discount: {{ product.discountPercentage }}%</p>
+        }
+        <button type="button" (click)="cart.add(product)" [disabled]="!cart.ready() || product.stock < 1">
+          {{ product.stock < 1 ? 'Out of stock' : 'Add to cart' }}
+        </button>
+      </article>
+    } @empty {
+      <p>No electronics products found.</p>
+    }
+  </div>
+}

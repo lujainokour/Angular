@@ -1,0 +1,11 @@
+.site-header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 20px; padding: 20px 5%; background: #163d68; color: white;
+}
+.site-header a { color: white; }
+.brand { font-size: 26px; font-weight: bold; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 20px; }
+.current { text-underline-offset: 6px; font-weight: bold; }
+main { max-width: 1200px; margin: 0 auto; padding: 20px; min-height: 65vh; }
+.cart-status { max-width: 1200px; margin: 12px auto; padding: 0 20px; min-height: 20px; }
+footer { text-align: center; padding: 24px; color: #526477; }
