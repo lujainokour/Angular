@@ -1,6 +1,5 @@
 <h1>Product Management</h1>
 <p>View, update and delete store products.</p>
-<button type="button" class="secondary" (click)="loadProducts()" [disabled]="loading || deleting || !!pendingDelete">Refresh Products</button>
 <p role="status" aria-live="polite">{{ successMessage }}</p>
 @if (errorMessage) { <p role="alert">{{ errorMessage }}</p> }
 @if (pendingDelete) {

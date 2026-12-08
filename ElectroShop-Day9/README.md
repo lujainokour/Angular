@@ -17,8 +17,8 @@ Run `npm ci`, then `npm start` and open http://localhost:4200/product-management
 API documentation: https://dummyjson.com/docs/products
 
 DummyJSON simulates updates and deletions without persisting them on its server.
-ProductService keeps successful responses in memory, so navigation and Refresh Products
-preserve changes during the current app session. Reloading restores original API data.
+ProductService keeps successful responses in memory, so navigation preserves changes
+during the current app session. Reloading restores original API data.
 This classroom demo does not implement administrator login.
 
 Verify with `npm test -- --watch=false` and `npm run build`.
