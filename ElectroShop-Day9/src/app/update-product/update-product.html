@@ -1,0 +1,40 @@
+<p class="day-label">Angular Task · Day 9 — <span lang="ar" dir="rtl">اليوم التاسع</span></p>
+<h1>Update Product</h1>
+<a routerLink="/product-management">Back to Product Management</a>
+<p role="status" aria-live="polite">{{ successMessage }}</p>
+@if (errorMessage) { <p role="alert">{{ errorMessage }}</p> }
+@if (loading) { <p role="status">Loading product details...</p> }
+@if (product && !loading) {
+  <p>Product ID: {{ product.id }}</p>
+  <form [formGroup]="form" (ngSubmit)="updateProduct()">
+    <fieldset [disabled]="saving">
+      <legend>Product information</legend>
+      <label for="title">Product Name</label><input id="title" type="text" formControlName="title" required>
+      @if (form.controls.title.touched && form.controls.title.invalid) { <small class="error">Enter a product name.</small> }
+      <label for="description">Description</label><textarea id="description" rows="4" formControlName="description" required></textarea>
+      @if (form.controls.description.touched && form.controls.description.invalid) { <small class="error">Enter a description.</small> }
+      <label for="price">Price (USD)</label><input id="price" type="number" min="0" step="0.01" formControlName="price" required>
+      @if (form.controls.price.touched && form.controls.price.invalid) { <small class="error">Price must be zero or greater.</small> }
+      <label for="brand">Brand</label><input id="brand" type="text" formControlName="brand">
+      <label for="category">Category</label><input id="category" type="text" formControlName="category" required>
+      @if (form.controls.category.touched && form.controls.category.invalid) { <small class="error">Enter a category.</small> }
+      <label for="stock">Stock Quantity</label><input id="stock" type="number" min="0" step="1" formControlName="stock" required>
+      @if (form.controls.stock.touched && form.controls.stock.invalid) { <small class="error">Stock must be a non-negative whole number.</small> }
+      <label for="discount">Discount Percentage</label><input id="discount" type="number" min="0" max="100" step="0.01" formControlName="discountPercentage" required>
+      @if (form.controls.discountPercentage.touched && form.controls.discountPercentage.invalid) { <small class="error">Discount must be between 0 and 100.</small> }
+      <label for="thumbnail">Product Image (URL)</label><input id="thumbnail" type="text" formControlName="thumbnail" required>
+      @if (form.controls.thumbnail.touched && form.controls.thumbnail.invalid) { <small class="error">Enter an image URL starting with https:// or http://.</small> }
+      <button type="submit" [disabled]="saving">{{ saving ? 'Updating...' : 'Update Product' }}</button>
+    </fieldset>
+  </form>
+  @if (successMessage) {
+    <article class="updated-product card">
+      <h2>Updated Product Information</h2>
+      <img [src]="product.thumbnail" [alt]="product.title" width="180" height="180">
+      <h3>{{ product.title }}</h3><p>{{ product.description }}</p>
+      <p>ID: {{ product.id }} · Brand: {{ product.brand || 'Not specified' }}</p>
+      <p>Category: {{ product.category }}</p><p>Price: {{ product.price | currency:'USD' }}</p>
+      <p>Stock Quantity: {{ product.stock }} · Discount: {{ product.discountPercentage }}%</p>
+    </article>
+  }
+}

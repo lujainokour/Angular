@@ -1,0 +1,22 @@
+<h1>Special Offers</h1>
+<p>Electronics with a discount, all in one place.</p>
+@if (loading) { <p role="status">Loading offers...</p> }
+@else if (errorMessage) { <p role="alert">{{ errorMessage }}</p> }
+@else {
+  <div class="product-grid">
+    @for (product of products; track product.id) {
+      <article class="card">
+        <a [routerLink]="['/products', product.id]">
+          <img [src]="product.thumbnail" [alt]="product.title" width="200" height="200" loading="lazy">
+          <h2>{{ product.title }}</h2>
+        </a>
+        <p>Original price: <del>{{ product.price | currency:'USD' }}</del></p>
+        <p class="price">Now: {{ unitPrice(product) | currency:'USD' }}</p>
+        <p class="badge">{{ product.discountPercentage }}% off</p>
+        <button type="button" (click)="cart.add(product)" [disabled]="!cart.ready() || product.stock < 1">
+          {{ product.stock < 1 ? 'Out of stock' : 'Add to cart' }}
+        </button>
+      </article>
+    } @empty { <p>No special offers available right now.</p> }
+  </div>
+}

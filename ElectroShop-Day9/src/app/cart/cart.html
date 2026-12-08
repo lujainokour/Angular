@@ -1,0 +1,32 @@
+<h1>Shopping Cart</h1>
+@if (!cart.ready()) { <p role="status">Loading cart...</p> }
+@else if (!cart.items().length) {
+  <p>Your cart is empty.</p><a routerLink="/">Browse electronics</a>
+} @else {
+  <div class="table-scroll">
+    <table>
+      <caption>Selected products and quantities</caption>
+      <thead><tr><th>Product</th><th>Unit price</th><th>Quantity</th><th>Subtotal</th><th>Action</th></tr></thead>
+      <tbody>
+        @for (item of cart.items(); track item.product.id) {
+          <tr>
+            <td><a [routerLink]="['/products', item.product.id]">{{ item.product.title }}</a></td>
+            <td>{{ cart.unitPrice(item.product) | currency:'USD' }}</td>
+            <td>
+              <input type="number" min="1" [max]="item.product.stock" step="1"
+                [value]="item.quantity" [attr.aria-label]="'Quantity for ' + item.product.title"
+                (change)="update(item.product.id, $event.target.value); $event.target.value = '' + item.quantity">
+              <small>Available: {{ item.product.stock }}</small>
+            </td>
+            <td>{{ cart.subtotal(item) | currency:'USD' }}</td>
+            <td><button type="button" class="secondary" (click)="cart.remove(item.product.id)"
+              [attr.aria-label]="'Remove ' + item.product.title">Remove</button></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="price">Grand total: {{ cart.total() | currency:'USD' }}</p>
+  <p>Discounts are included in the unit prices.</p>
+  <a class="button" routerLink="/checkout">Proceed to checkout</a>
+}

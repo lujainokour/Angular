@@ -1,0 +1,12 @@
+<header class="site-header">
+  <a routerLink="/" class="brand">ElectroShop · Day 9</a>
+  <nav aria-label="Main navigation">
+    <a routerLink="/" routerLinkActive="current" [routerLinkActiveOptions]="{ exact: true }">Products</a>
+    <a routerLink="/offers" routerLinkActive="current">Special Offers</a>
+    <a routerLink="/product-management" routerLinkActive="current">Product Management</a>
+    <a routerLink="/cart" routerLinkActive="current">Cart ({{ cart.count() }})</a>
+  </nav>
+</header>
+<p class="cart-status" role="status" aria-live="polite">{{ cart.message() }}</p>
+<main><router-outlet></router-outlet></main>
+<footer>ElectroShop — Day 9 — اليوم التاسع · Electronics demo store</footer>
