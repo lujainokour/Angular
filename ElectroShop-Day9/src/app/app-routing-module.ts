@@ -17,8 +17,8 @@ export const routes: Routes = [
   { path: 'cart', component: Cart, title: 'Shopping Cart' },
   { path: 'checkout', component: Checkout, title: 'Checkout' },
   { path: 'order-confirmation', component: OrderConfirmationPage, title: 'Order Confirmation' },
-  { path: 'product-management', component: ProductManagement, title: 'Day 9 | Product Management' },
-  { path: 'product-management/:id/edit', component: UpdateProduct, title: 'Day 9 | Update Product' },
+  { path: 'product-management', component: ProductManagement, title: 'Product Management | ElectroShop' },
+  { path: 'product-management/:id/edit', component: UpdateProduct, title: 'Update Product | ElectroShop' },
   { path: '**', redirectTo: '' },
 ];
 
